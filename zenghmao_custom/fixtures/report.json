@@ -1,0 +1,87 @@
+[
+ {
+  "name": "VAT report every month",
+  "creation": "2026-07-09 15:53:50.765653",
+  "modified": "2026-07-09 15:59:48.476896",
+  "modified_by": "2397384014@qq.com",
+  "owner": "2397384014@qq.com",
+  "docstatus": 0,
+  "idx": 0,
+  "report_name": "VAT report every month",
+  "ref_doctype": "GL Entry",
+  "reference_report": "General Ledger",
+  "is_standard": "No",
+  "module": "Accounts",
+  "report_type": "Custom Report",
+  "letter_head": "Zhengmao",
+  "add_total_row": 0,
+  "disabled": 0,
+  "disable_prepared_report": 0,
+  "prepared_report": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": "{\"columns\":[{\"label\":\"Posting Date\",\"fieldname\":\"posting_date\",\"fieldtype\":\"Date\",\"width\":120,\"id\":\"posting_date\",\"name\":\"Posting Date\",\"editable\":false},{\"fieldname\":\"bill_no-purchase_invoice\",\"fieldtype\":\"Data\",\"label\":\"Supplier Invoice No\",\"insert_after_index\":0,\"link_field\":{\"fieldname\":\"voucher_no\",\"names\":{}},\"doctype\":\"Purchase Invoice\",\"width\":100,\"id\":\"bill_no-purchase_invoice\",\"name\":\"Supplier Invoice No\",\"editable\":false,\"compareValue\":null},{\"fieldname\":\"supplier_name\",\"fieldtype\":\"Data\",\"label\":\"Supplier Name\",\"insert_after_index\":1,\"link_field\":{\"fieldname\":\"voucher_no\",\"names\":{}},\"doctype\":\"Purchase Invoice\",\"width\":100,\"id\":\"supplier_name\",\"name\":\"Supplier Name\",\"editable\":false,\"compareValue\":null},{\"label\":\"Account\",\"fieldname\":\"account\",\"fieldtype\":\"Link\",\"options\":\"Account\",\"width\":180,\"id\":\"account\",\"name\":\"Account\",\"editable\":false,\"compareValue\":null},{\"fieldname\":\"tax_id\",\"fieldtype\":\"Read Only\",\"label\":\"Tax Id\",\"insert_after_index\":2,\"link_field\":{\"fieldname\":\"voucher_no\",\"names\":{}},\"doctype\":\"Purchase Invoice\",\"width\":100,\"id\":\"tax_id\",\"name\":\"Tax Id\",\"editable\":false,\"compareValue\":null},{\"fieldname\":\"against_expense_account\",\"fieldtype\":\"Small Text\",\"label\":\"Against Expense Account\",\"insert_after_index\":2,\"link_field\":{\"fieldname\":\"voucher_no\",\"names\":{}},\"doctype\":\"Purchase Invoice\",\"width\":100,\"id\":\"against_expense_account\",\"name\":\"Against Expense Account\",\"editable\":false,\"compareValue\":null},{\"fieldname\":\"base_tax_withholding_net_total\",\"fieldtype\":\"Currency\",\"label\":\"Base Tax Withholding Net Total\",\"insert_after_index\":2,\"link_field\":{\"fieldname\":\"voucher_no\",\"names\":{}},\"doctype\":\"Purchase Invoice\",\"options\":\"Company:company:default_currency\",\"width\":100,\"id\":\"base_tax_withholding_net_total\",\"name\":\"Base Tax Withholding Net Total\",\"editable\":false,\"compareValue\":null},{\"label\":\"Debit (SAR)\",\"fieldname\":\"debit\",\"fieldtype\":\"Currency\",\"options\":\"presentation_currency\",\"width\":130,\"id\":\"debit\",\"name\":\"Debit (SAR)\",\"editable\":false,\"compareValue\":null},{\"fieldname\":\"grand_total\",\"fieldtype\":\"Currency\",\"label\":\"Grand Total\",\"insert_after_index\":5,\"link_field\":{\"fieldname\":\"voucher_no\",\"names\":{}},\"doctype\":\"Purchase Invoice\",\"options\":\"currency\",\"width\":100,\"id\":\"grand_total\",\"name\":\"Grand Total\",\"editable\":false,\"compareValue\":null},{\"label\":\"Credit (SAR)\",\"fieldname\":\"credit\",\"fieldtype\":\"Currency\",\"options\":\"presentation_currency\",\"width\":130,\"id\":\"credit\",\"name\":\"Credit (SAR)\",\"editable\":false,\"compareValue\":null},{\"label\":\"Balance (SAR)\",\"fieldname\":\"balance\",\"fieldtype\":\"Currency\",\"options\":\"presentation_currency\",\"width\":130,\"id\":\"balance\",\"name\":\"Balance (SAR)\",\"editable\":false,\"compareValue\":null},{\"label\":\"Voucher Type\",\"fieldname\":\"voucher_type\",\"width\":120,\"id\":\"voucher_type\",\"name\":\"Voucher Type\",\"editable\":false,\"compareValue\":null},{\"label\":\"Voucher Subtype\",\"fieldname\":\"voucher_subtype\",\"fieldtype\":\"Data\",\"width\":180,\"id\":\"voucher_subtype\",\"name\":\"Voucher Subtype\",\"editable\":false,\"compareValue\":null},{\"label\":\"Voucher No\",\"fieldname\":\"voucher_no\",\"fieldtype\":\"Dynamic Link\",\"options\":\"voucher_type\",\"width\":180,\"id\":\"voucher_no\",\"name\":\"Voucher No\",\"editable\":false,\"compareValue\":null},{\"label\":\"Against Account\",\"fieldname\":\"against\",\"width\":120,\"id\":\"against\",\"name\":\"Against Account\",\"editable\":false,\"compareValue\":null},{\"label\":\"Party Type\",\"fieldname\":\"party_type\",\"width\":100,\"id\":\"party_type\",\"name\":\"Party Type\",\"editable\":false,\"compareValue\":null},{\"label\":\"Party\",\"fieldname\":\"party\",\"width\":100,\"id\":\"party\",\"name\":\"Party\",\"editable\":false,\"compareValue\":null},{\"label\":\"Project\",\"options\":\"Project\",\"fieldname\":\"project\",\"width\":100,\"id\":\"project\",\"name\":\"Project\",\"editable\":false,\"compareValue\":null},{\"label\":\"Cost Center\",\"options\":\"Cost Center\",\"fieldname\":\"cost_center\",\"width\":100,\"id\":\"cost_center\",\"name\":\"Cost Center\",\"editable\":false,\"compareValue\":null},{\"label\":\"Against Voucher Type\",\"fieldname\":\"against_voucher_type\",\"width\":100,\"id\":\"against_voucher_type\",\"name\":\"Against Voucher Type\",\"editable\":false,\"compareValue\":null},{\"label\":\"Against Voucher\",\"fieldname\":\"against_voucher\",\"fieldtype\":\"Dynamic Link\",\"options\":\"against_voucher_type\",\"width\":100,\"id\":\"against_voucher\",\"name\":\"Against Voucher\",\"editable\":false,\"compareValue\":null},{\"label\":\"Supplier Invoice No\",\"fieldname\":\"bill_no\",\"fieldtype\":\"Data\",\"width\":100,\"id\":\"bill_no\",\"name\":\"Supplier Invoice No\",\"editable\":false,\"compareValue\":null}],\"filters\":{\"company\":\"Zhengmao Yugou New Material Company\",\"from_date\":\"2026-06-01\",\"to_date\":\"2026-06-30\",\"account\":[\"VAT 15% - ZAANM\"],\"party\":[],\"categorize_by\":\"Categorize by Voucher (Consolidated)\",\"cost_center\":[],\"project\":[],\"include_dimensions\":1,\"include_default_book_entries\":1}}",
+  "add_translate_data": 0,
+  "timeout": 0,
+  "doctype": "Report",
+  "roles": [
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "System Read Only"
+   },
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "Report Manager Readonly"
+   }
+  ]
+ },
+ {
+  "name": "进项税",
+  "creation": "2025-10-04 16:14:45.899399",
+  "modified": "2025-10-29 12:25:29.956299",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "report_name": "进项税",
+  "ref_doctype": "GL Entry",
+  "reference_report": "General Ledger",
+  "is_standard": "No",
+  "module": "Accounts",
+  "report_type": "Custom Report",
+  "letter_head": "Zhengmao",
+  "add_total_row": 0,
+  "disabled": 0,
+  "disable_prepared_report": 0,
+  "prepared_report": 0,
+  "query": null,
+  "report_script": null,
+  "javascript": null,
+  "json": "{\"columns\": [{\"label\": \"Posting Date\", \"fieldname\": \"posting_date\", \"fieldtype\": \"Date\", \"width\": 100, \"id\": \"posting_date\", \"name\": \"Posting Date\", \"editable\": false}, {\"label\": \"Account\", \"fieldname\": \"account\", \"fieldtype\": \"Link\", \"options\": \"Account\", \"width\": 180, \"id\": \"account\", \"name\": \"Account\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Debit (SAR)\", \"fieldname\": \"debit\", \"fieldtype\": \"Float\", \"width\": 130, \"id\": \"debit\", \"name\": \"Debit (SAR)\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Credit (SAR)\", \"fieldname\": \"credit\", \"fieldtype\": \"Float\", \"width\": 130, \"id\": \"credit\", \"name\": \"Credit (SAR)\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Balance (SAR)\", \"fieldname\": \"balance\", \"fieldtype\": \"Float\", \"width\": 130, \"id\": \"balance\", \"name\": \"Balance (SAR)\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Voucher Type\", \"fieldname\": \"voucher_type\", \"width\": 120, \"id\": \"voucher_type\", \"name\": \"Voucher Type\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Voucher No\", \"fieldname\": \"voucher_no\", \"fieldtype\": \"Dynamic Link\", \"options\": \"voucher_type\", \"width\": 180, \"id\": \"voucher_no\", \"name\": \"Voucher No\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Against Account\", \"fieldname\": \"against\", \"width\": 120, \"id\": \"against\", \"name\": \"Against Account\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Party Type\", \"fieldname\": \"party_type\", \"width\": 100, \"id\": \"party_type\", \"name\": \"Party Type\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Party\", \"fieldname\": \"party\", \"width\": 100, \"id\": \"party\", \"name\": \"Party\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Description\", \"fieldname\": \"description\", \"width\": 250, \"id\": \"description\", \"name\": \"Description\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Project\", \"options\": \"Project\", \"fieldname\": \"project\", \"width\": 100, \"id\": \"project\", \"name\": \"Project\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Cost Center\", \"options\": \"Cost Center\", \"fieldname\": \"cost_center\", \"width\": 100, \"id\": \"cost_center\", \"name\": \"Cost Center\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Against Voucher Type\", \"fieldname\": \"against_voucher_type\", \"width\": 100, \"id\": \"against_voucher_type\", \"name\": \"Against Voucher Type\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Against Voucher\", \"fieldname\": \"against_voucher\", \"fieldtype\": \"Dynamic Link\", \"options\": \"against_voucher_type\", \"width\": 100, \"id\": \"against_voucher\", \"name\": \"Against Voucher\", \"editable\": false, \"compareValue\": null}, {\"label\": \"Supplier Invoice No\", \"fieldname\": \"bill_no\", \"fieldtype\": \"Data\", \"width\": 100, \"id\": \"bill_no\", \"name\": \"Supplier Invoice No\", \"editable\": false, \"compareValue\": null}], \"filters\": {\"company\": \"Zhengmao New Material Ltd.\", \"from_date\": \"2025-07-01\", \"to_date\": \"2025-09-30\", \"account\": [\"VAT 15% - ZAANM\"], \"party\": [], \"cost_center\": [], \"project\": [], \"include_dimensions\": 1, \"include_default_book_entries\": 1, \"categorize_by\": \"Categorize by Voucher (Consolidated)\"}}",
+  "add_translate_data": 0,
+  "timeout": 0,
+  "doctype": "Report",
+  "roles": [
+   {
+    "role": "Auditor"
+   },
+   {
+    "role": "Accounts Manager"
+   },
+   {
+    "role": "Accounts User"
+   },
+   {
+    "role": "System Read Only"
+   }
+  ]
+ }
+]

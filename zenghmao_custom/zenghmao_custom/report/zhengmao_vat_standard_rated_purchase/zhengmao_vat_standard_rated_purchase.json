@@ -1,0 +1,46 @@
+{
+ "name": "Zhengmao VAT Standard Rated Purchase",
+ "creation": "2026-07-13 16:27:29.007892",
+ "modified": "2026-09-15 16:09:01.882311",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "idx": 0,
+ "report_name": "Zhengmao VAT Standard Rated Purchase",
+ "ref_doctype": "Purchase Invoice",
+ "reference_report": "",
+ "is_standard": "Yes",
+ "module": "Zenghmao Custom",
+ "report_type": "Script Report",
+ "letter_head": "Zhengmao",
+ "add_total_row": 1,
+ "disabled": 0,
+ "disable_prepared_report": 0,
+ "prepared_report": 0,
+ "query": "SELECT\n    ROW_NUMBER() OVER (ORDER BY pi.posting_date ASC, pi.name ASC, pii.idx ASC) AS no,\n    pi.posting_date AS posting_date,\n    COALESCE(pi.mode_of_payment, pay.mode_of_payment, '') AS mode_of_payment,\n    pi.name AS voucher_no,\n    IFNULL(pi.bill_no, '') AS supplier_invoice_no,\n    pi.supplier AS supplier,\n    IFNULL(s.tax_id, '') AS tax_id,\n    COALESCE(NULLIF(TRIM(pii.description), ''), pii.item_name) AS item_description,\n    ROUND(IFNULL(pii.base_net_amount, 0), 2) AS before_vat,\n    ROUND(\n        IFNULL(pi.base_total_taxes_and_charges, 0)\n        * IFNULL(pii.base_net_amount, 0)\n        / NULLIF(pi.base_net_total, 0),\n        2\n    ) AS vat_amount,\n    ROUND(\n        IFNULL(pii.base_net_amount, 0)\n        + (\n            IFNULL(pi.base_total_taxes_and_charges, 0)\n            * IFNULL(pii.base_net_amount, 0)\n            / NULLIF(pi.base_net_total, 0)\n        ),\n        2\n    ) AS total\nFROM\n    `tabPurchase Invoice` pi\nINNER JOIN\n    `tabPurchase Invoice Item` pii ON pii.parent = pi.name\nLEFT JOIN\n    `tabSupplier` s ON s.name = pi.supplier\nLEFT JOIN (\n    SELECT\n        per.reference_name,\n        MAX(pe.mode_of_payment) AS mode_of_payment\n    FROM\n        `tabPayment Entry Reference` per\n    INNER JOIN\n        `tabPayment Entry` pe ON pe.name = per.parent AND pe.docstatus = 1\n    WHERE\n        per.reference_doctype = 'Purchase Invoice'\n    GROUP BY\n        per.reference_name\n) pay ON pay.reference_name = pi.name\nWHERE\n    pi.docstatus = 1\n    AND pi.company = %(company)s\n    AND pi.posting_date BETWEEN %(from_date)s AND %(to_date)s\n    AND IFNULL(pi.base_total_taxes_and_charges, 0) > 0\n    AND IFNULL(pii.base_net_amount, 0) > 0\nORDER BY\n    pi.posting_date ASC,\n    pi.name ASC,\n    pii.idx ASC",
+ "javascript": "frappe.query_reports[\"Zhengmao VAT Standard Rated Purchase\"] = {\n    filters: [\n        {\n            fieldname: \"company\",\n            label: __(\"Company\"),\n            fieldtype: \"Link\",\n            options: \"Company\",\n            default: \"Zhengmao Yugou New Material Company\",\n            reqd: 1,\n        },\n        {\n            fieldname: \"from_date\",\n            label: __(\"From Date\"),\n            fieldtype: \"Date\",\n            default: \"2026-01-01\",\n            reqd: 1,\n        },\n        {\n            fieldname: \"to_date\",\n            label: __(\"To Date\"),\n            fieldtype: \"Date\",\n            default: frappe.datetime.get_today(),\n            reqd: 1,\n        },\n        {\n            fieldname: \"show_consolidated\",\n            label: __(\"Show Consolidated\"),\n            fieldtype: \"Check\",\n            default: 0,\n        },\n    ],\n};",
+ "json": null,
+ "add_translate_data": 0,
+ "timeout": 0,
+ "doctype": "Report",
+ "roles": [
+  {
+   "role": "System Read Only"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Purchase User"
+  },
+  {
+   "role": "Purchase User Readonly"
+  },
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Auditor"
+  }
+ ]
+}

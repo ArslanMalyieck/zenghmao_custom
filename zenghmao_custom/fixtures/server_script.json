@@ -1,0 +1,25 @@
+[
+ {
+  "name": "Disable Rounded For Expense",
+  "creation": "2025-12-02 13:32:04.629392",
+  "modified": "2025-12-02 14:12:55.003787",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "docstatus": 0,
+  "idx": 0,
+  "script_type": "DocType Event",
+  "reference_doctype": "Expense Claim",
+  "event_frequency": "All",
+  "doctype_event": "Before Save",
+  "api_method": null,
+  "allow_guest": 0,
+  "module": "HR",
+  "disabled": 1,
+  "script": "grand = doc.grand_total or 0\r\n\r\nif doc.disable_rounded_total:\r\n    # Same behavior as Sales Invoice when disabled\r\n    doc.rounded_total = grand\r\n    doc.base_rounded_total = grand\r\nelse:\r\n    # Apply rounding\r\n    rounded = round(grand)\r\n    doc.rounded_total = rounded\r\n    doc.base_rounded_total = rounded",
+  "cron_format": null,
+  "enable_rate_limit": 0,
+  "rate_limit_count": 5,
+  "rate_limit_seconds": 86400,
+  "doctype": "Server Script"
+ }
+]
